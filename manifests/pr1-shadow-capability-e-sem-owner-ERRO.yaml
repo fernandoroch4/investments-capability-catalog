@@ -1,0 +1,18 @@
+apiVersion: cac.governance/v1alpha1
+kind: ApplicationManifest
+metadata:
+  name: fixed-income-order-service
+  boundedContext: Securities Trading
+  owner:
+    businessOwner: ""
+    technicalSquad: ""
+spec:
+  capabilityId: CAP-INV-001
+  bianServiceDomain: Market Order Execution
+  description: Serviço paralelo criado na vertical de Renda Fixa duplicando roteamento de ordens (shadow capability).
+  contracts:
+    exposes:
+      - openapi://fixed-income/orders/v1
+  slos:
+    availabilityTarget: "99.50%"
+    maxLatencyMs: 300
