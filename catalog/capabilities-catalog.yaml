@@ -1,0 +1,24 @@
+apiVersion: cac.governance/v1alpha1
+kind: CapabilityCatalog
+metadata:
+  domain: Investimentos Financeiros
+  bianVersion: "12.0"
+capabilities:
+  - id: CAP-INV-001
+    name: Executar Ordem de Mercado
+    boundedContext: Securities Trading
+    bianServiceDomain: Market Order Execution
+    functionalPattern: Execute
+    controlRecord: MarketOrder
+  - id: CAP-INV-002
+    name: Gerir Carteira de Investimentos
+    boundedContext: Asset & Portfolio Management
+    bianServiceDomain: Investment Portfolio Management
+    functionalPattern: Manage
+    controlRecord: InvestmentPortfolio
+  - id: CAP-INV-003
+    name: Liquidar Operações de Ativos
+    boundedContext: Custody & Settlement
+    bianServiceDomain: Securities Settlement
+    functionalPattern: Fulfill
+    controlRecord: SecuritiesSettlement

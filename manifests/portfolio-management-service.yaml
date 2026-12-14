@@ -1,0 +1,23 @@
+apiVersion: cac.governance/v1alpha1
+kind: ApplicationManifest
+metadata:
+  name: portfolio-management-service
+  boundedContext: Asset & Portfolio Management
+  owner:
+    businessOwner: Diretoria de Gestão de Recursos
+    technicalSquad: Portfolio Management Squad
+spec:
+  capabilityId: CAP-INV-002
+  bianServiceDomain: Investment Portfolio Management
+  description: Gerencia alocação estratégica, perfil de risco e enquadramento regulatório de carteiras.
+  contextMapping:
+    - targetContext: Securities Trading
+      pattern: ACL
+  contracts:
+    exposes:
+      - openapi://portfolio-management/portfolios/v2
+    consumes:
+      - asyncapi://custody-settlement/settled-positions/v1
+  slos:
+    availabilityTarget: "99.90%"
+    maxLatencyMs: 250

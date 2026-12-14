@@ -1,0 +1,25 @@
+apiVersion: cac.governance/v1alpha1
+kind: ApplicationManifest
+metadata:
+  name: order-routing-service
+  boundedContext: Securities Trading
+  owner:
+    businessOwner: Diretoria de Mesa e Negociação
+    technicalSquad: Securities Trading Squad
+spec:
+  capabilityId: CAP-INV-001
+  bianServiceDomain: Market Order Execution
+  description: Recebe, valida pré-negociação e roteia ordens de compra e venda de ativos mobiliários.
+  contextMapping:
+    - targetContext: Asset & Portfolio Management
+      pattern: OHS
+    - targetContext: Custody & Settlement
+      pattern: PL
+  contracts:
+    exposes:
+      - openapi://securities-trading/market-order/v3
+    consumes:
+      - asyncapi://portfolio-management/rebalance-events/v1
+  slos:
+    availabilityTarget: "99.95%"
+    maxLatencyMs: 120
