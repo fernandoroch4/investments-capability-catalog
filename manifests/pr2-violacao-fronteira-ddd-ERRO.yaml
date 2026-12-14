@@ -1,0 +1,18 @@
+apiVersion: cac.governance/v1alpha1
+kind: ApplicationManifest
+metadata:
+  name: rogue-custody-trading-bridge
+  boundedContext: Securities Trading
+  owner:
+    businessOwner: Diretoria de Mesa e Negociação
+    technicalSquad: Securities Trading Squad
+spec:
+  capabilityId: CAP-INV-003
+  bianServiceDomain: Securities Settlement
+  description: Serviço de negociação tentando assumir diretamente liquidação de custódia (violação de Bounded Context).
+  contracts:
+    exposes:
+      - openapi://trading/direct-settlement/v1
+  slos:
+    availabilityTarget: "99.90%"
+    maxLatencyMs: 200
