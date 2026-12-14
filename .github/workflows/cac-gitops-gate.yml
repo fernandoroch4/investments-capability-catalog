@@ -1,0 +1,40 @@
+name: CaC GitOps Policy Enforcement Point (PEP)
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'catalog/**'
+      - 'manifests/**'
+  push:
+    branches: [ main ]
+
+jobs:
+  semantic-validation:
+    name: Validação Semântica BIAN/DDD e Conformidade Qualitativa
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout do Repositório Declarativo (SSOT)
+        uses: actions/checkout@v4
+        with:
+          path: workspace
+
+      - name: 2. Checkout do Motor PDP (cac-governance-engine)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/cac-governance-engine
+          # Caso o repositório cac-governance-engine seja privado, descomente a linha abaixo:
+          # token: ${{ secrets.GH_TOKEN }}
+          path: engine
+
+      - name: 3. Configurar Ambiente Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: 4. Executar Validador Semântico (PDP)
+        working-directory: ./workspace
+        run: |
+          cd ../engine && go mod tidy && go build -o ../workspace/cac-validator .
+          cd ../workspace && ./cac-validator
