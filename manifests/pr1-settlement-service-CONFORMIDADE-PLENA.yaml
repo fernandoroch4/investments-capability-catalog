@@ -1,0 +1,23 @@
+apiVersion: cac.governance/v1alpha1
+kind: ApplicationManifest
+metadata:
+  name: custody-settlement-service
+  boundedContext: Custody & Settlement
+  owner:
+    businessOwner: Superintendência de Custódia e Liquidação
+    technicalSquad: Custody & Settlement Squad
+spec:
+  capabilityId: CAP-INV-003
+  bianServiceDomain: Securities Settlement
+  description: Executa liquidação física e financeira de ativos junto às câmaras de compensação.
+  contextMapping:
+    - targetContext: Securities Trading
+      pattern: ACL
+  contracts:
+    exposes:
+      - openapi://custody-settlement/settlements/v1
+    consumes:
+      - asyncapi://securities-trading/executed-orders/v3
+  slos:
+    availabilityTarget: "99.99%"
+    maxLatencyMs: 180
