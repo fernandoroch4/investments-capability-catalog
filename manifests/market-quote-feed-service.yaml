@@ -1,0 +1,12 @@
+apiVersion: cac.governance.io/v1alpha1
+kind: ArchitectureManifest
+metadata:
+  name: market-quote-feed-service
+  boundedContext: Securities Trading
+  owner:
+    businessOwner: Diretoria de Investimentos
+    technicalSquad: Squad Market Data
+spec:
+  capabilityId: CAP-INV-004
+  bianServiceDomain: Market Data Switch Operation
+  description: Adaptador de distribuição de cotações de mercado em tempo real.
