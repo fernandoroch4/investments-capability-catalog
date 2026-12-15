@@ -22,3 +22,9 @@ capabilities:
     bianServiceDomain: Securities Settlement
     functionalPattern: Fulfill
     controlRecord: SecuritiesSettlement
+  - id: CAP-INV-004
+    name: Distribuir Cotações de Mercado em Tempo Real
+    boundedContext: Securities Trading
+    bianServiceDomain: Market Data Switch Operation
+    functionalPattern: Operate
+    controlRecord: MarketDataSwitch
